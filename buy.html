@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Stickwell — subscribe</title>
+<link rel="icon" href="icon128.png">
+<style>
+  :root { --bg:#fbf8ef; --fg:#23201a; --muted:#6f6852; --line:#ebe3cb; --card:#fff; --accent:#7a5c00; --err:#b3261e; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#1b1a17; --fg:#ece7da; --muted:#a9a18b; --line:#36332b; --card:#24221e; --accent:#e3c25a; --err:#f2b8b5; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 -apple-system,"Segoe UI",Roboto,Arial,sans-serif; }
+  .wrap { max-width:520px; margin:0 auto; padding:48px 16px; }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:700; font-size:18px; color:var(--fg); text-decoration:none; margin-bottom:28px; }
+  .brand img { width:32px; height:32px; }
+  h1 { font-size:26px; line-height:1.25; margin:0 0 12px; }
+  .muted { color:var(--muted); }
+  .err { color:var(--err); }
+  label { display:grid; gap:4px; margin:14px 0; }
+  input { font:inherit; padding:9px 12px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--fg); }
+  button { font:inherit; padding:9px 16px; border-radius:8px; border:1px solid var(--accent); background:var(--accent); color:#fff; cursor:pointer; }
+  button:disabled { opacity:.6; cursor:default; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="brand" href="./"><img src="icon128.png" alt=""><span id="brand">Stickwell</span></a>
+  <h1 id="title"></h1>
+  <p id="text" class="muted"></p>
+  <p id="msg"></p>
+</div>
+<script src="assets/sync-config.js"></script>
+<script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
+<script>
+  // Открывает оплату Paddle. Расширение передаёт: plan (year|month), uid (id аккаунта), email.
+  // uid уходит в Paddle как custom_data.user_id — по нему вебхук привязывает подписку к аккаунту.
+  const $ = id => document.getElementById(id);
+  const q = new URLSearchParams(location.search);
+  const plan = q.get('plan') === 'month' ? 'month' : 'year';
+  const uid = q.get('uid') || '';
+  if (RU) $('brand').textContent = 'На полях';
+  document.documentElement.lang = RU ? 'ru' : 'en';
+  $('title').textContent = T('Stickwell sync', 'Синхронизация «На полях»');
+  const fail = t => { $('msg').className = 'err'; $('msg').textContent = t; };
+  if (!/^[0-9a-f-]{36}$/i.test(uid)) {
+    fail(T('Open this page from the extension: All notes → Sync → Subscribe.', 'Откройте эту страницу из расширения: «Все стикеры» → «Синхронизация» → кнопка покупки.'));
+  } else if (!SYNC.paddleToken || !SYNC.prices[plan]) {
+    fail(T('Payments are not available yet.', 'Оплата пока недоступна.'));
+  } else {
+    $('text').textContent = T('Payment is handled by Paddle, our reseller. After paying, go back to the extension and press “I’ve paid — check again”.',
+      'Платёж принимает Paddle — наш реселлер. После оплаты вернитесь в расширение и нажмите «Я оплатил(а) — проверить».');
+    if (SYNC.paddleSandbox) Paddle.Environment.set('sandbox');
+    Paddle.Initialize({
+      token: SYNC.paddleToken,
+      eventCallback: e => {
+        if (e.name === 'checkout.completed') { $('msg').className = ''; $('msg').textContent = T('Thank you! Your subscription is active — go back to the extension.', 'Спасибо! Подписка оформлена — вернитесь в расширение.'); }
+      }
+    });
+    Paddle.Checkout.open({
+      items: [{ priceId: SYNC.prices[plan], quantity: 1 }],
+      customer: q.get('email') ? { email: q.get('email') } : undefined,
+      customData: { user_id: uid },
+      settings: { displayMode: 'overlay', locale: RU ? 'ru' : 'en', allowLogout: false }
+    });
+  }
+</script>
+</body>
+</html>
