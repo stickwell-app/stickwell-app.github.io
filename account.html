@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Stickwell — account</title>
+<link rel="icon" href="icon128.png">
+<style>
+  :root { --bg:#fbf8ef; --fg:#23201a; --muted:#6f6852; --line:#ebe3cb; --card:#fff; --accent:#7a5c00; --err:#b3261e; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#1b1a17; --fg:#ece7da; --muted:#a9a18b; --line:#36332b; --card:#24221e; --accent:#e3c25a; --err:#f2b8b5; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 -apple-system,"Segoe UI",Roboto,Arial,sans-serif; }
+  .wrap { max-width:520px; margin:0 auto; padding:48px 16px; }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:700; font-size:18px; color:var(--fg); text-decoration:none; margin-bottom:28px; }
+  .brand img { width:32px; height:32px; }
+  h1 { font-size:26px; line-height:1.25; margin:0 0 12px; }
+  .muted { color:var(--muted); }
+  .err { color:var(--err); }
+  label { display:grid; gap:4px; margin:14px 0; }
+  input { font:inherit; padding:9px 12px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--fg); }
+  button { font:inherit; padding:9px 16px; border-radius:8px; border:1px solid var(--accent); background:var(--accent); color:#fff; cursor:pointer; }
+  button:disabled { opacity:.6; cursor:default; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="brand" href="./"><img src="icon128.png" alt=""><span id="brand">Stickwell</span></a>
+  <!-- Ссылка из письма Supabase: #access_token=...&type=signup | recovery, или #error=... -->
+  <div id="confirmed" hidden><h1 id="cTitle"></h1><p id="cText"></p></div>
+  <form id="reset" hidden>
+    <h1 id="rTitle"></h1>
+    <label><span id="rLabel"></span><input id="pass" type="password" autocomplete="new-password" minlength="8" required></label>
+    <button id="rBtn" type="submit"></button>
+    <p id="rMsg"></p>
+  </form>
+  <div id="bad" hidden><h1 id="bTitle"></h1><p id="bText" class="muted"></p></div>
+</div>
+<script src="assets/sync-config.js"></script>
+<script>
+  const $ = id => document.getElementById(id);
+  const p = new URLSearchParams(location.hash.slice(1));
+  // Токен из адреса сразу убираем, чтобы он не остался в истории и закладках
+  history.replaceState(null, '', location.pathname + location.search);
+  document.documentElement.lang = RU ? 'ru' : 'en';
+  if (RU) $('brand').textContent = 'На полях';
+  if (p.get('error') || !p.get('access_token')) {
+    $('bad').hidden = false;
+    $('bTitle').textContent = T('This link has expired', 'Ссылка устарела');
+    $('bText').textContent = T('Links from our emails work once and for a limited time. Request a new one in the extension: All notes → Sync.',
+      'Ссылки из писем работают один раз и недолго. Запросите новую в расширении: «Все стикеры» → «Синхронизация».');
+  } else if (p.get('type') === 'recovery') {
+    $('reset').hidden = false;
+    $('rTitle').textContent = T('Set a new password', 'Новый пароль');
+    $('rLabel').textContent = T('New password (at least 8 characters)', 'Новый пароль (не меньше 8 символов)');
+    $('rBtn').textContent = T('Save password', 'Сохранить пароль');
+    $('reset').onsubmit = async e => {
+      e.preventDefault(); $('rBtn').disabled = true; $('rMsg').className = '';
+      try {
+        const res = await fetch(SYNC.supabaseUrl + '/auth/v1/user', { method: 'PUT',
+          headers: { apikey: SYNC.anonKey, Authorization: 'Bearer ' + p.get('access_token'), 'Content-Type': 'application/json' },
+          body: JSON.stringify({ password: $('pass').value }) });
+        if (!res.ok) throw new Error(String(res.status));
+        $('reset').querySelector('label').hidden = true; $('rBtn').hidden = true;
+        $('rMsg').textContent = T('Password saved. Go back to the extension and sign in with the new password.', 'Пароль сохранён. Вернитесь в расширение и войдите с новым паролем.');
+      } catch (err) {
+        $('rMsg').className = 'err'; $('rBtn').disabled = false;
+        $('rMsg').textContent = T('Could not save the password. The link may have expired — request a new one in the extension.', 'Не удалось сохранить пароль. Возможно, ссылка устарела — запросите новую в расширении.');
+      }
+    };
+  } else {
+    $('confirmed').hidden = false;
+    $('cTitle').textContent = T('Email confirmed', 'Почта подтверждена');
+    $('cText').textContent = T('Go back to the extension (All notes → Sync) and sign in.', 'Вернитесь в расширение («Все стикеры» → «Синхронизация») и войдите.');
+  }
+</script>
+</body>
+</html>
