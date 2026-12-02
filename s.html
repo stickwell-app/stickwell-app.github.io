@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Stickwell — shared notes</title>
+<link rel="icon" href="icon128.png">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="brand" href="./"><img src="icon128.png" alt=""><span id="brand">Stickwell</span></a></div>
+  <p id="loading" class="muted"></p>
+  <div id="bad" hidden><h1 id="bTitle"></h1><p id="bText" class="muted"></p></div>
+  <div id="ok" hidden>
+    <h1 id="title"></h1>
+    <p class="muted small" id="lead"></p>
+    <!-- Расширение установлено: оно ставит data-stickwell на <html> -->
+    <div class="box" id="withExt" hidden>
+      <p id="extText" style="margin-top:0"></p>
+      <button id="showOnPage" class="primary"></button>
+      <p id="extMsg" class="small"></p>
+    </div>
+    <div class="box" id="noExt" hidden>
+      <p id="noExtText" style="margin-top:0"></p>
+      <div class="row"><a id="open" class="btn primary" target="_blank" rel="noopener noreferrer"></a>
+        <a id="install" class="btn" href="./" ></a></div>
+    </div>
+    <div class="grid" id="notes"></div>
+  </div>
+</div>
+<script src="assets/sync-config.js"></script>
+<script src="assets/cloud.js"></script>
+<script>
+  // Ссылка на стикеры: s.html#<id>.<ключ>. Ключ в части после # — браузер не отправляет его серверу,
+  // стикеры расшифровываются прямо здесь.
+  const $ = id => document.getElementById(id);
+  document.documentElement.lang = RU ? 'ru' : 'en';
+  if (RU) { $('brand').textContent = 'На полях'; document.title = 'На полях — стикеры по ссылке'; }
+  $('loading').textContent = T('Loading notes…', 'Загружаем стикеры…');
+  const fail = code => {
+    $('loading').hidden = true; $('bad').hidden = false;
+    $('bTitle').textContent = code === 'network' ? T('Could not load the notes', 'Не удалось загрузить стикеры') : T('This link doesn’t work', 'Ссылка не работает');
+    $('bText').textContent = code === 'network' ? T('Check your connection and reload the page.', 'Проверьте интернет и обновите страницу.')
+      : T('The author may have stopped sharing these notes, or the link was copied incompletely.', 'Возможно, автор закрыл доступ к этим стикерам или ссылка скопирована не целиком.');
+  };
+  (async () => {
+    let data;
+    try { data = await Cloud.openShare(location.hash); } catch (e) { return fail(e.code); }
+    const notes = Array.isArray(data.notes) ? data.notes : [];
+    $('loading').hidden = true; $('ok').hidden = false;
+    $('title').textContent = data.title || data.url;
+    const n = notes.length;
+    $('lead').textContent = RU ? `${n} ${n % 10 === 1 && n % 100 !== 11 ? 'стикер' : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 'стикера' : 'стикеров'} к странице ${data.url.replace(/^https?:\/\//, '')}`
+      : `${n} note${n === 1 ? '' : 's'} on ${data.url.replace(/^https?:\/\//, '')}`;
+    const grid = $('notes');
+    for (const x of notes) grid.append(Cloud.card({ ...x, url: data.url, title: '' }, { link: false }));
+    $('open').href = data.url;
+    $('open').textContent = T('Open the page', 'Открыть страницу');
+    $('install').textContent = T('Get Stickwell', 'Установить «На полях»');
+    $('noExtText').textContent = T('With the free Stickwell extension for Chrome, these notes appear right on the page, next to the paragraphs they belong to. Without it, you can read them here.',
+      'С бесплатным расширением «На полях» для Chrome эти стикеры появятся прямо на странице, рядом с нужными абзацами. Без него их можно прочитать здесь.');
+    $('extText').textContent = T('Stickwell is installed: open the page with these notes on top of it. You can remove them anytime from a note’s ⋯ menu.',
+      'Расширение установлено: откройте страницу, и стикеры появятся поверх неё. Убрать их можно в любой момент через меню ⋯ на стикере.');
+    $('showOnPage').textContent = T('Show on the page', 'Показать на странице');
+    // Расширение сообщает о себе атрибутом; ждём его немного — скрипт расширения запускается после загрузки
+    const hasExt = () => document.documentElement.hasAttribute('data-stickwell');
+    const decide = () => { $('withExt').hidden = !hasExt(); $('noExt').hidden = hasExt(); };
+    decide(); setTimeout(decide, 600); setTimeout(decide, 1500);
+    $('showOnPage').onclick = () => {
+      $('showOnPage').disabled = true; $('extMsg').textContent = '';
+      document.dispatchEvent(new CustomEvent('stickwell:open-share'));
+    };
+    document.addEventListener('stickwell:share-result', e => {
+      let r = {}; try { r = JSON.parse(e.detail); } catch (err) {}
+      if (r && r.ok) return;   // вкладка уже переходит на страницу
+      $('showOnPage').disabled = false; $('extMsg').className = 'small err';
+      $('extMsg').textContent = T('Could not open the notes. Update the extension and try again.', 'Не получилось. Обновите расширение и попробуйте ещё раз.');
+    });
+  })();
+</script>
+</body>
+</html>
