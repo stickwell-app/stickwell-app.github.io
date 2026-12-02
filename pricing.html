@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stickwell — Pricing</title>
+<meta name="description" content="Stickwell is free on one device. Stickwell Sync costs $1 per month or $10 per year.">
+<link rel="icon" href="icon128.png">
+<style>
+  :root {
+    --bg: #fbf8ef; --fg: #23201a; --muted: #6f6852; --line: #ebe3cb;
+    --card: #ffffff; --accent: #7a5c00; --note: #fff1a8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #1b1a17; --fg: #ece7da; --muted: #a9a18b; --line: #36332b; --card: #24221e; --accent: #e3c25a; --note: #4a4120; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+    font: 16px/1.65 -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 40px 20px 64px; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 28px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; color: var(--fg); text-decoration: none; }
+  .brand img { width: 32px; height: 32px; }
+  nav.lang a { color: var(--accent); text-decoration: none; font-size: 14px; margin-left: 12px; }
+  nav.lang a[aria-current] { color: var(--fg); font-weight: 600; }
+  h1 { font-size: 32px; line-height: 1.2; margin: 0 0 6px; }
+  h2 { font-size: 19px; margin: 34px 0 8px; }
+  p, ul { margin: 0 0 12px; }
+  ul { padding-left: 22px; }
+  li { margin: 4px 0; }
+  .meta { color: var(--muted); font-size: 14px; margin-bottom: 24px; }
+  .tldr { background: var(--note); border-radius: 10px; padding: 16px 20px; margin: 0 0 8px;
+    box-shadow: 0 6px 18px rgba(0,0,0,.08); }
+  .tldr strong { display: block; margin-bottom: 4px; }
+  code { font-size: 14px; background: var(--card); border: 1px solid var(--line); border-radius: 5px; padding: 1px 5px; }
+  a { color: var(--accent); }
+  .todo { background: #ffd6d6; color: #8a1c1c; padding: 1px 6px; border-radius: 4px; font-weight: 600; }
+  section + section { border-top: 1px solid var(--line); margin-top: 56px; padding-top: 40px; }
+  .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin: 18px 0 8px; }
+  .plan { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
+  .plan.hl { border-color: var(--accent); box-shadow: 0 6px 18px rgba(0,0,0,.08); }
+  .plan h3 { margin: 0 0 4px; font-size: 17px; }
+  .price { font-size: 28px; font-weight: 700; margin: 4px 0 2px; }
+  .price small { font-size: 15px; font-weight: 400; color: var(--muted); }
+  .plan p { color: var(--muted); font-size: 14px; margin: 0; }
+  footer { color: var(--muted); font-size: 14px; margin-top: 48px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="index.html"><img src="icon128.png" alt="">Stickwell</a>
+    <nav class="lang"><a href="#en" aria-current="true">English</a><a href="#ru" lang="ru">Русский</a></nav>
+  </header>
+
+  <section id="en">
+    <h1>Pricing</h1>
+    <p class="meta">Stickwell browser extension (in Russian: «На полях») and Stickwell Sync</p>
+    <div class="plans">
+      <div class="plan"><h3>Stickwell</h3><div class="price">Free</div><p>Every feature on one device: notes on any page, colors, search, backup and restore. No account needed.</p></div>
+      <div class="plan hl"><h3>Sync, yearly</h3><div class="price">$10 <small>/ year</small></div><p>Your notes in your account and on every computer where you sign in.</p></div>
+      <div class="plan"><h3>Sync, monthly</h3><div class="price">$1 <small>/ month</small></div><p>The same as yearly, billed every month.</p></div>
+    </div>
+    <h2>What Sync includes</h2>
+    <ul>
+      <li>Your notes are kept in your account and appear on all your computers within seconds to a minute.</li>
+      <li>Sign in with Google or with email and password. Forgot the password? Reset it by email, your notes stay.</li>
+      <li>Edits and deletions sync both ways; notes on your devices always stay yours, even if you cancel.</li>
+    </ul>
+    <h2>How to buy</h2>
+    <p>Install Stickwell from the <a href="https://chromewebstore.google.com/detail/jokoidnmimbhkpoiekediijhpceaeakj">Chrome Web Store</a>, click the extension icon, press “Sign in”, then choose a plan. Payment is handled by our reseller Paddle.com, the Merchant of Record for all orders; taxes may apply depending on your country.</p>
+    <h2>Cancel and refund</h2>
+    <p>Subscriptions renew automatically. Cancel any time from the link in your Paddle receipt email; Sync keeps working until the end of the paid period. If Sync doesn’t work for you, write to us within 14 days of a payment for a full refund. Details are in the <a href="terms.html">Terms of Service</a> and the <a href="privacy.html">Privacy Policy</a>.</p>
+    <p>Questions: <a href="mailto:stickwell.app@gmail.com">stickwell.app@gmail.com</a></p>
+  </section>
+
+  <section id="ru" lang="ru">
+    <h1>Цены</h1>
+    <p class="meta">Расширение «На полях» (Stickwell) и синхронизация</p>
+    <div class="plans">
+      <div class="plan"><h3>«На полях»</h3><div class="price">Бесплатно</div><p>Всё на одном устройстве: стикеры на любых страницах, цвета, поиск, резервная копия. Аккаунт не нужен.</p></div>
+      <div class="plan hl"><h3>Синхронизация на год</h3><div class="price">$10 <small>/ год</small></div><p>Стикеры в вашем аккаунте и на всех компьютерах, где вы вошли.</p></div>
+      <div class="plan"><h3>Синхронизация на месяц</h3><div class="price">$1 <small>/ мес</small></div><p>То же, что годовая, с оплатой каждый месяц.</p></div>
+    </div>
+    <h2>Что даёт синхронизация</h2>
+    <ul>
+      <li>Стикеры хранятся в вашем аккаунте и появляются на всех ваших компьютерах в течение минуты.</li>
+      <li>Вход через Google или по почте и паролю. Забыли пароль — восстановите по почте, стикеры сохранятся.</li>
+      <li>Правки и удаления доходят в обе стороны; стикеры на устройствах остаются вашими, даже если вы отмените подписку.</li>
+    </ul>
+    <h2>Как купить</h2>
+    <p>Установите «На полях» из <a href="https://chromewebstore.google.com/detail/jokoidnmimbhkpoiekediijhpceaeakj">Chrome Web Store</a>, нажмите значок расширения, затем «Войти» и выберите тариф. Платёж принимает наш реселлер Paddle.com — продавец (Merchant of Record) по всем заказам; в зависимости от страны могут добавиться налоги.</p>
+    <h2>Отмена и возврат</h2>
+    <p>Подписка продлевается автоматически. Отменить можно в любой момент по ссылке из письма-квитанции Paddle; синхронизация работает до конца оплаченного периода. Если синхронизация не подошла, напишите нам в течение 14 дней после оплаты — вернём деньги полностью. Подробности — в <a href="terms.html#ru">Условиях использования</a> и <a href="privacy.html#ru">Политике конфиденциальности</a>.</p>
+    <p>Вопросы: <a href="mailto:stickwell.app@gmail.com">stickwell.app@gmail.com</a></p>
+  </section>
+
+  <footer><a href="index.html">Stickwell</a> · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="#en">English</a> · <a href="#ru" lang="ru">Русский</a></footer>
+</div>
+</body>
+</html>
