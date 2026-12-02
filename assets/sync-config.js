@@ -4,7 +4,7 @@ const SYNC = {
   anonKey: 'sb_publishable_rtMwGUWW8EaKdaVCKIgv5Q_0lApQihh',               // публичный ключ Supabase (anon), его можно показывать
   paddleToken: '',                        // client-side token из Paddle → Developer tools → Authentication
   paddleSandbox: true,                    // true — тестовые платежи; перед запуском поставить false
-  prices: { year: '', month: '' }         // id цен из Paddle → Catalog (pri_...)
+  prices: { year: 'pri_01m8vqyjzysyynag4w22mk61r1', month: 'pri_01m8vqzpqy3zmw8wp3mc9ntqy0' }         // id цен из Paddle → Catalog (pri_...)
 };
 // Язык страницы: ?lang=ru или язык браузера
 const RU = /^ru/i.test(new URLSearchParams(location.search).get('lang') || navigator.language || '');
