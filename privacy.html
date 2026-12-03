@@ -74,7 +74,7 @@
 
     <h2>What Stickwell does not do</h2>
     <ul>
-      <li>It does not send any data over the internet unless you turn on sync. With sync on, it connects only to our sync server (and to Google during “Sign in with Google”), and sends only your notes and the data needed to sync them.</li>
+      <li>It does not send any data over the internet unless you sign in, turn on sync, create a share link, or open a share link and choose to show it on the page. In those cases it connects only to our server (and to Google during “Sign in with Google”), and sends only what that feature needs.</li>
       <li>It does not keep a history of the pages you visit. On a page where you have no notes, it only checks the page address against your saved notes and stores nothing.</li>
       <li>It has no analytics, telemetry, cookies, ads or tracking.</li>
       <li>It does not sell, share or transfer your data, and does not use it for any purpose other than showing your notes.</li>
@@ -92,11 +92,18 @@
 
     <h2 id="sync">Sync between devices (optional, paid)</h2>
     <p>Sync is off by default. Until you sign in and turn it on, Stickwell makes no network requests at all.</p>
-    <p><strong style="display:inline">Account.</strong> To use sync you create an account with your email and a password, or sign in with Google. We store your email address and an account ID. Your account password is handled by our sign-in provider (Supabase Auth) and stored only as a hash. If you sign in with Google, Google tells us your email address and account ID; we do not get access to your Google data.</p>
+    <p><strong style="display:inline">Account.</strong> Signing in is optional and free; you need an account for a subscription. You create an account with your email and a password, or sign in with Google. We store your email address and an account ID. Your account password is handled by our sign-in provider (Supabase Auth) and stored only as a hash. If you sign in with Google, Google tells us your email address and account ID; we do not get access to your Google data.</p>
     <p><strong style="display:inline">Your notes.</strong> With sync on, your notes (text, the page address and title, position and color) are uploaded to your account. They are sent over HTTPS, stored on encrypted disks, and database rules let each account read only its own notes. We do not read, analyse, sell or share your notes; access by the developer is limited to fixing a problem you report. If you forget your account password, reset it by email and your notes are kept.</p>
     <p><strong style="display:inline">Payment.</strong> Subscriptions are sold by Paddle (paddle.com), which acts as the merchant of record and handles payment and taxes. Paddle sends us your subscription status, plan, renewal date and a customer ID, linked to your account. We never see your card details.</p>
     <p><strong style="display:inline">Where it is stored.</strong> Our server runs on Supabase (EU, Frankfurt). Sign-in, payment and storage providers process data only to provide this service.</p>
     <p><strong style="display:inline">Deleting.</strong> “Delete cloud copy” removes all your synced notes from the server immediately. Turning sync off or signing out keeps your notes on your device. To delete your account and subscription data, write to stickwell.app@gmail.com; we delete it within 30 days. When a subscription ends, your notes are kept for 90 days so you can renew, then deleted.</p>
+
+    <h2 id="share">Share links (optional, paid)</h2>
+    <p>With a subscription you can create a link to the notes on a page. Before anything leaves your device, Stickwell encrypts those notes (text, position, color and the page address and title) with a random key. The key is part of the link after the “#” sign, which browsers never send to a server, so our server stores only encrypted data it cannot read. Anyone who has the link can see those notes. “Stop sharing” deletes them from the server at once; links also stop working when your subscription ends, and are deleted 90 days later.</p>
+    <p><strong style="display:inline">Opening a link someone sent you</strong> does not need an account. The link page on stickwell-app.github.io downloads the encrypted notes and decrypts them in your browser. If you have Stickwell installed and press “Show on the page”, the extension downloads the same encrypted notes once and keeps them on your device; you can remove them from any shared note’s ⋯ menu.</p>
+
+    <h2 id="web">Your notes on the web</h2>
+    <p>With a subscription and sync turned on, you can read your notes at stickwell-app.github.io/notes.html on any device. You sign in with the same account; the page shows the notes from your cloud copy and keeps you signed in on that browser until you press “Sign out”. The page has no analytics.</p>
 
     <h2>Keeping and deleting your data</h2>
     <p>Your notes are kept until you delete them. You can delete a note from its menu or from the “All notes” page. Removing the extension deletes all of its data from your browser, so download a backup first if you want to keep your notes.</p>
@@ -139,7 +146,7 @@
 
     <h2>Чего расширение не делает</h2>
     <ul>
-      <li>Не передаёт данные через интернет, если вы не включили синхронизацию. При включённой синхронизации обращается только к нашему серверу синхронизации (и к Google во время «Войти через Google») и отправляет только стикеры и данные, нужные для синхронизации.</li>
+      <li>Не передаёт данные через интернет, если вы не вошли в аккаунт, не включили синхронизацию, не сделали ссылку на стикеры и не открыли чужую ссылку кнопкой «Показать на странице». В этих случаях обращается только к нашему серверу (и к Google во время «Войти через Google») и отправляет только то, что нужно для этой функции.</li>
       <li>Не ведёт историю посещённых страниц. На странице без стикеров оно только сверяет её адрес с сохранёнными стикерами и ничего не записывает.</li>
       <li>Не использует аналитику, телеметрию, cookie, рекламу и отслеживание.</li>
       <li>Не продаёт и не передаёт ваши данные и не использует их ни для чего, кроме показа ваших стикеров.</li>
@@ -157,11 +164,18 @@
 
     <h2 id="sync-ru">Синхронизация между устройствами (по желанию, платно)</h2>
     <p>Синхронизация выключена по умолчанию. Пока вы не вошли в аккаунт и не включили её, расширение не делает ни одного сетевого запроса.</p>
-    <p><strong style="display:inline">Аккаунт.</strong> Для синхронизации нужен аккаунт: почта и пароль или вход через Google. Мы храним адрес почты и идентификатор аккаунта. Пароль от аккаунта обрабатывает сервис входа (Supabase Auth) и хранит только в виде хеша. При входе через Google он сообщает нам адрес почты и идентификатор аккаунта; доступа к вашим данным в Google мы не получаем.</p>
+    <p><strong style="display:inline">Аккаунт.</strong> Вход по желанию и бесплатный; аккаунт нужен для подписки. Вход — почта и пароль или вход через Google. Мы храним адрес почты и идентификатор аккаунта. Пароль от аккаунта обрабатывает сервис входа (Supabase Auth) и хранит только в виде хеша. При входе через Google он сообщает нам адрес почты и идентификатор аккаунта; доступа к вашим данным в Google мы не получаем.</p>
     <p><strong style="display:inline">Стикеры.</strong> При включённой синхронизации стикеры (текст, адрес и заголовок страницы, положение и цвет) отправляются в ваш аккаунт. Передача идёт по HTTPS, диски сервера зашифрованы, правила базы дают каждому аккаунту доступ только к своим стикерам. Мы не читаем, не анализируем, не продаём и не передаём ваши стикеры; доступ разработчика возможен только для исправления проблемы, о которой вы сообщили. Если забудете пароль от аккаунта, восстановите его по почте, стикеры сохранятся.</p>
     <p><strong style="display:inline">Оплата.</strong> Подписку продаёт Paddle (paddle.com): он принимает платёж и платит налоги как продавец. Paddle сообщает нам статус подписки, тариф, дату продления и идентификатор покупателя, привязанные к вашему аккаунту. Данные карты мы не видим.</p>
     <p><strong style="display:inline">Где хранится.</strong> Сервер работает на Supabase (ЕС, Франкфурт). Сервисы входа, оплаты и хранения обрабатывают данные только для работы синхронизации.</p>
     <p><strong style="display:inline">Удаление.</strong> Кнопка «Удалить облачную копию» сразу стирает все синхронизированные стикеры с сервера. Выключение синхронизации и выход из аккаунта оставляют стикеры на устройстве. Чтобы удалить аккаунт и данные о подписке, напишите на stickwell.app@gmail.com — удалим в течение 30 дней. После окончания подписки стикеры хранятся 90 дней на случай продления, затем удаляются.</p>
+
+    <h2 id="share-ru">Ссылки на стикеры (по желанию, по подписке)</h2>
+    <p>С подпиской можно сделать ссылку на стикеры страницы. Прежде чем что-либо покинет устройство, расширение шифрует эти стикеры (текст, положение, цвет, адрес и заголовок страницы) случайным ключом. Ключ — часть ссылки после знака «#», браузеры никогда не отправляют её на сервер, поэтому наш сервер хранит только шифр и прочитать его не может. Стикеры видит любой, у кого есть ссылка. «Закрыть доступ» сразу удаляет их с сервера; ссылки также перестают работать, когда заканчивается подписка, и удаляются через 90 дней.</p>
+    <p><strong style="display:inline">Если вам прислали ссылку,</strong> аккаунт не нужен. Страница ссылки на stickwell-app.github.io загружает шифр и расшифровывает стикеры в вашем браузере. Если у вас установлено расширение и вы нажали «Показать на странице», расширение один раз загружает тот же шифр и хранит стикеры на устройстве; убрать их можно в меню ⋯ любого общего стикера.</p>
+
+    <h2 id="web-ru">Стикеры на сайте</h2>
+    <p>С подпиской и включённой синхронизацией стикеры можно читать на stickwell-app.github.io/notes.html с любого устройства. Вход — в тот же аккаунт; страница показывает стикеры из облачной копии и помнит вход в этом браузере, пока вы не нажмёте «Выйти». Аналитики на странице нет.</p>
 
     <h2>Хранение и удаление данных</h2>
     <p>Стикеры хранятся, пока вы их не удалите. Удалить стикер можно из его меню или со страницы «Все стикеры». При удалении расширения браузер стирает все его данные, поэтому, если хотите сохранить стикеры, сначала скачайте резервную копию.</p>
