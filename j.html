@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Stickwell — invitation to a shared folder</title>
+<link rel="icon" href="icon128.png">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="brand" href="./"><img src="icon128.png" alt=""><span id="brand">Stickwell</span></a></div>
+  <h1 id="title"></h1>
+  <p class="muted" id="lead"></p>
+  <div id="bad" hidden><p id="bText" class="muted"></p></div>
+  <!-- Расширение установлено: оно ставит data-stickwell на <html> -->
+  <div class="box" id="withExt" hidden>
+    <p id="extText" style="margin-top:0"></p>
+    <button id="openJoin" class="primary"></button>
+    <p id="extMsg" class="small"></p>
+  </div>
+  <div class="box" id="noExt" hidden>
+    <p id="noExtText" style="margin-top:0"></p>
+    <ol id="steps" class="small"></ol>
+    <div class="row"><a id="install" class="btn primary" href="./"></a></div>
+  </div>
+</div>
+<script src="assets/sync-config.js"></script>
+<script src="assets/cloud.js"></script>
+<script>
+  // Приглашение в общую папку: j.html#<код>. Код в части после # не уходит на сервер сайта;
+  // принять приглашение можно только в расширении, войдя в аккаунт.
+  const $ = id => document.getElementById(id);
+  document.documentElement.lang = RU ? 'ru' : 'en';
+  if (RU) { $('brand').textContent = 'На полях'; document.title = 'На полях — приглашение в общую папку'; }
+  $('title').textContent = T('You’re invited to a shared folder', 'Вас пригласили в общую папку');
+  $('lead').textContent = T('Someone shared a folder of notes and highlights with you in Stickwell. You don’t need a subscription to join.',
+    'С вами поделились папкой стикеров и пометок в «На полях». Чтобы вступить, подписка не нужна.');
+  const token = location.hash.slice(1);
+  if (!/^[A-Za-z0-9_-]{24,64}$/.test(token)) {
+    $('bad').hidden = false;
+    $('bText').textContent = T('This link is incomplete. Ask for the link again and copy it in full.', 'Ссылка неполная. Попросите ссылку ещё раз и скопируйте её целиком.');
+  } else {
+    $('extText').textContent = T('Stickwell is installed. Open the invitation, sign in if asked, and press “Join”.',
+      'Расширение установлено. Откройте приглашение, войдите в аккаунт, если попросит, и нажмите «Вступить».');
+    $('openJoin').textContent = T('Open the invitation', 'Открыть приглашение');
+    $('noExtText').textContent = T('To join, you need the free Stickwell extension for Chrome:', 'Чтобы вступить, нужно бесплатное расширение «На полях» для Chrome:');
+    for (const s of [T('Install Stickwell from the Chrome Web Store.', 'Установите «На полях» из Интернет-магазина Chrome.'),
+                     T('Open this link again in the same browser.', 'Откройте эту ссылку ещё раз в том же браузере.'),
+                     T('Sign in (with Google or email) and press “Join”.', 'Войдите в аккаунт (через Google или почту) и нажмите «Вступить».')]) {
+      const li = document.createElement('li'); li.textContent = s; $('steps').append(li);
+    }
+    $('install').textContent = T('Get Stickwell', 'Установить «На полях»');
+    const hasExt = () => document.documentElement.hasAttribute('data-stickwell');
+    const decide = () => { $('withExt').hidden = !hasExt(); $('noExt').hidden = hasExt(); };
+    decide(); setTimeout(decide, 600); setTimeout(decide, 1500);
+    $('openJoin').onclick = () => {
+      $('openJoin').disabled = true; $('extMsg').textContent = '';
+      document.dispatchEvent(new CustomEvent('stickwell:open-join'));
+    };
+    document.addEventListener('stickwell:join-result', e => {
+      let r = {}; try { r = JSON.parse(e.detail); } catch (err) {}
+      if (r && r.ok) return;
+      $('openJoin').disabled = false; $('extMsg').className = 'small err';
+      $('extMsg').textContent = T('Could not open the invitation. Update the extension and try again.', 'Не получилось. Обновите расширение и попробуйте ещё раз.');
+    });
+  }
+</script>
+</body>
+</html>
