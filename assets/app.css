@@ -1,4 +1,4 @@
-/* notes.html и s.html: «Мои стикеры» и ссылка на стикеры. Удобно с телефона. */
+/* s.html: страница ссылки на стикеры. */
 :root { --bg:#fbf8ef; --fg:#23201a; --muted:#6f6852; --line:#ebe3cb; --card:#fff; --accent:#7a5c00; --on-accent:#fff; --err:#b3261e; }
 @media (prefers-color-scheme: dark) {
   :root { --bg:#1b1a17; --fg:#ece7da; --muted:#a9a18b; --line:#36332b; --card:#24221e; --accent:#e3c25a; --on-accent:#1b1a17; --err:#f2b8b5; }

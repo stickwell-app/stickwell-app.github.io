@@ -1,88 +1,26 @@
-// Общее для страниц notes.html («Мои стикеры» на телефоне) и s.html (ссылка на стикеры).
+// Страница s.html (ссылка на стикеры): скачать шифр, расшифровать в браузере, показать карточки.
 // Говорит с тем же сервером, что и расширение (Supabase, адрес и публичный ключ — в sync-config.js).
 const Cloud = (() => {
-  const SESSION = 'stickwell.session';   // вход на этом сайте; хранится только в этом браузере
-
-  async function http(path, { method = 'POST', body, token } = {}) {
+  async function http(path, { method = 'POST', body } = {}) {
     let res;
     try {
       res = await fetch(SYNC.supabaseUrl + path, {
         method, cache: 'no-store', credentials: 'omit',
-        headers: { apikey: SYNC.anonKey, 'Content-Type': 'application/json', ...(token ? { Authorization: 'Bearer ' + token } : {}) },
+        headers: { apikey: SYNC.anonKey, 'Content-Type': 'application/json' },
         body: body === undefined ? undefined : JSON.stringify(body)
       });
     } catch (e) { throw Object.assign(new Error('network'), { code: 'network' }); }
     let data = null;
     try { data = await res.json(); } catch (e) {}
     if (!res.ok) {
-      const c = String(data && (data.code || data.error_code || data.error) || '');
-      const m = String(data && (data.msg || data.message || data.error_description) || '');
-      const code = c === 'P0402' ? 'inactive' : /not.?confirmed/i.test(m + c) ? 'unconfirmed'
-        : /invalid/i.test(m + c) && path.startsWith('/auth/') ? 'credentials' : res.status === 401 || c === '28000' ? 'auth'
-        : res.status === 429 ? 'ratelimit' : 'server';
+      const code = res.status === 429 ? 'ratelimit' : 'server';
       throw Object.assign(new Error(code), { code });
     }
     return data;
   }
 
-  // ---------- Вход ----------
-  const toSession = d => ({ access: d.access_token, refresh: d.refresh_token,
-    expires: d.expires_at ? Number(d.expires_at) * 1000 : Date.now() + (Number(d.expires_in) || 3600) * 1000 });
-  const load = () => { try { return JSON.parse(localStorage.getItem(SESSION) || 'null'); } catch (e) { return null; } };
-  const store = s => { try { if (s) localStorage.setItem(SESSION, JSON.stringify(s)); else localStorage.removeItem(SESSION); } catch (e) {} };
-
-  async function signIn(email, password) {
-    store(toSession(await http('/auth/v1/token?grant_type=password', { body: { email: String(email).trim(), password } })));
-  }
-  // Вход через Google: возвращаемся на эту же страницу с токенами после #
-  function googleUrl() {
-    const back = location.origin + location.pathname;
-    return SYNC.supabaseUrl + '/auth/v1/authorize?provider=google&redirect_to=' + encodeURIComponent(back);
-  }
-  // Токены из адреса после входа через Google — сохраняем и сразу убираем из адреса
-  function takeRedirect() {
-    const p = new URLSearchParams(location.hash.slice(1));
-    if (!p.get('access_token') && !p.get('error')) return null;
-    history.replaceState(null, '', location.pathname + location.search);
-    if (p.get('error')) return { error: p.get('error_description') || p.get('error') };
-    store(toSession({ access_token: p.get('access_token'), refresh_token: p.get('refresh_token'), expires_in: p.get('expires_in'), expires_at: p.get('expires_at') }));
-    return { ok: true };
-  }
-  async function token(force) {
-    const s = load();
-    if (!s) throw Object.assign(new Error('auth'), { code: 'auth' });
-    if (!force && s.expires - Date.now() > 60000) return s.access;
-    try {
-      const n = toSession(await http('/auth/v1/token?grant_type=refresh_token', { body: { refresh_token: s.refresh } }));
-      store(n); return n.access;
-    } catch (e) {
-      if (e.code !== 'network') store(null);
-      throw Object.assign(new Error('auth'), { code: 'auth' });
-    }
-  }
-  async function rpc(name, args) {
-    try { return await http('/rest/v1/rpc/' + name, { body: args || {}, token: await token(false) }); }
-    catch (e) { if (e.code === 'auth') return http('/rest/v1/rpc/' + name, { body: args || {}, token: await token(true) }); throw e; }
-  }
-  async function user() { return http('/auth/v1/user', { method: 'GET', token: await token(false) }); }
-  async function signOut() {
-    const s = load();
-    store(null);
-    if (s) http('/auth/v1/logout', { token: s.access }).catch(() => {});
-  }
-
-  // ---------- Стикеры из облака (формат p1: JSON в base64, как в расширении) ----------
   const unb64 = str => Uint8Array.from(atob(str), c => c.charCodeAt(0));
   const dec = new TextDecoder();
-  async function myNotes() {
-    const got = await rpc('pull_records', { since: 0 });
-    const out = [];
-    for (const r of got.records || []) {
-      if (r.deleted || !r.blob || r.id === '_check' || !String(r.blob).startsWith('p1.')) continue;
-      try { const n = JSON.parse(dec.decode(unb64(r.blob.slice(3)))); if (n && n.id) out.push(n); } catch (e) {}
-    }
-    return out;
-  }
 
   // ---------- Ссылка на стикеры: ключ — в части адреса после #, на сервер он не уходит ----------
   const unb64u = s => unb64(s.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((s.length + 3) % 4));
@@ -126,10 +64,6 @@ const Cloud = (() => {
     copy(src, out);
     return out;
   }
-  function plain(n) {
-    const d = document.createElement('div'); d.append(noteBody(n));
-    return (d.textContent || '').toLowerCase();
-  }
   const isDark = c => {
     const m = /^#?([0-9a-f]{6})$/i.exec(String(c || ''));
     if (!m) return false;
@@ -137,7 +71,7 @@ const Cloud = (() => {
     const L = 0.2126 * lin(0) + 0.7152 * lin(2) + 0.0722 * lin(4);
     return 1.05 / (L + 0.05) > (L + 0.05) / 0.065;
   };
-  // Карточка стикера (общая для обеих страниц)
+  // Карточка стикера
   function card(n, { link = true } = {}) {
     const el = document.createElement('article');
     el.className = 'card' + (isDark(n.color) ? ' dark' : '');
@@ -161,5 +95,5 @@ const Cloud = (() => {
     return el;
   }
 
-  return { signIn, googleUrl, takeRedirect, signOut, user, myNotes, openShare, parseLink, card, plain, hasSession: () => !!load() };
+  return { openShare, parseLink, card };
 })();
