@@ -136,3 +136,8 @@ details p { margin: 0 0 16px; color: var(--muted); }
 .more .pro { display: inline-block; vertical-align: 2px; margin-left: 6px; font: 600 12px/1 Inter, sans-serif; color: #7A5C00; background: var(--note); border-radius: 10px; padding: 4px 8px; }
 @media (prefers-color-scheme: dark) { .more .pro { color: var(--gold); background: rgba(255,255,255,.08); } }
 @media (max-width: 720px) { .more .grid { grid-template-columns: 1fr; } }
+
+/* About: what the extension is and why there is Sign in with Google */
+.about { padding-top: 40px; }
+.about h3 { margin: 28px 0 8px; }
+.about p { color: var(--muted); margin: 0 0 14px; }
