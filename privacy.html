@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stickwell — Privacy Policy</title>
-<meta name="description" content="Stickwell keeps your notes in your browser. No account, no servers, no analytics.">
+<meta name="description" content="How Stickwell handles your data: notes stay in your browser; optional account with Sign in with Google, paid sync, and what we receive from Google.">
 <link rel="icon" href="icon128.png">
 <style>
   :root {
@@ -49,11 +49,11 @@
   <!-- ===================== ENGLISH ===================== -->
   <section id="en">
     <h1>Privacy Policy</h1>
-    <p class="meta">Effective December 4, 2026 · applies to the Stickwell browser extension (in Russian: «На полях») and Stickwell Sync</p>
+    <p class="meta">Effective December 10, 2026 · applies to the Stickwell browser extension (in Russian: «На полях») and Stickwell Sync</p>
 
     <div class="tldr">
       <strong>The short version</strong>
-      Your notes stay in your browser. Stickwell has no analytics and no ads. Nothing you write and no page you visit is sent to us or anyone else — <strong style="display:inline">unless you turn on paid sync</strong>, which is off by default. With sync on, your notes are stored in your account on our server so they appear on your other devices; only you can access them after signing in.
+      Your notes stay in your browser. Stickwell has no analytics and no ads. Nothing you write and no page you visit is sent to us or anyone else — <strong style="display:inline">unless you turn on paid sync</strong>, which is off by default. With sync on, your notes are stored in your account on our server so they appear on your other devices; only you can access them after signing in. Signing in (with email or with Google) is optional; from Google we receive only your email address, account ID, name and profile picture, and use them only for sign-in (<a href="#google">details</a>).
     </div>
 
     <h2>What Stickwell stores</h2>
@@ -97,9 +97,18 @@
     <h2>Problem reports</h2>
     <p>“Report a problem” opens a page inside the extension where you describe what went wrong. If you open it from the extension's menu, the address of the current tab is filled in so you can attach it; you can edit it or untick it. The report also lists the extension version, browser and operating system, and you see the full text before sending. Stickwell does not send the report itself: you choose to open it in your email app, copy it, or open a new issue on GitHub, and it reaches us only if you send it. We use reports only to fix problems and reply to you.</p>
 
+    <h2 id="google">Sign in with Google (optional)</h2>
+    <p>“Sign in with Google” is one way to create or open a Stickwell account. It is optional: you can also sign in with an email and a password, or use Stickwell without an account at all. An account is needed only for sync between devices, a subscription and shared folders.</p>
+    <p><strong style="display:inline">What we receive from Google.</strong> Only the basic profile information that Google shares when you sign in: your email address, your Google account ID, and the name and profile picture set in your Google account. Stickwell asks only for the standard sign-in permissions (<code>openid</code>, <code>email</code>, <code>profile</code>). It does not ask for access to Gmail, Google Drive, Contacts, Calendar or any other Google data, and it never sees your Google password.</p>
+    <p><strong style="display:inline">How we use it.</strong> Your email address and Google account ID are used only to create your Stickwell account, sign you in, link your notes and subscription to that account, show in the extension which account you are signed in with, and let the owner of a shared folder invite you by email. Your name and profile picture arrive with the sign-in but Stickwell does not use or display them. We do not use Google user data for advertising, to build user profiles, to train AI or machine-learning models, or for anything other than providing and protecting sign-in.</p>
+    <p><strong style="display:inline">Where it is stored.</strong> In your account record in our sign-in service (Supabase Auth, EU, Frankfurt), sent over HTTPS and stored on encrypted disks. The extension keeps its sign-in token on your device until you sign out.</p>
+    <p><strong style="display:inline">Sharing.</strong> We do not sell, rent or share Google user data. It is not passed to anyone else, except Supabase, which hosts our server and processes the data only on our behalf, or when the law requires it. If you join a shared folder, its other members see your email address, as described below.</p>
+    <p><strong style="display:inline">Keeping and deleting.</strong> We keep this data while your account exists. To delete your account, write to <a href="mailto:stickwell.app@gmail.com">stickwell.app@gmail.com</a>; we delete it, including the data received from Google, within 30 days. You can also remove Stickwell’s access at any time in your Google Account, at <a href="https://myaccount.google.com/connections">myaccount.google.com/connections</a>.</p>
+    <p><strong style="display:inline">Limited Use.</strong> Stickwell’s use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+
     <h2 id="sync">Sync between devices (optional, paid)</h2>
     <p>Sync is off by default. Until you sign in and turn it on, Stickwell makes no network requests at all.</p>
-    <p><strong style="display:inline">Account.</strong> Signing in is optional and free; you need an account for a subscription. You create an account with your email and a password, or sign in with Google. We store your email address and an account ID. Your account password is handled by our sign-in provider (Supabase Auth) and stored only as a hash. If you sign in with Google, Google tells us your email address and account ID; we do not get access to your Google data.</p>
+    <p><strong style="display:inline">Account.</strong> Signing in is optional and free; you need an account for a subscription. You create an account with your email and a password, or sign in with Google. We store your email address and an account ID. Your account password is handled by our sign-in provider (Supabase Auth) and stored only as a hash. If you sign in with Google, see “<a href="#google">Sign in with Google</a>” above for what Google shares with us and how we use it.</p>
     <p><strong style="display:inline">Your notes.</strong> With sync on, your notes (text, the page address and title, position and color) are uploaded to your account. They are sent over HTTPS, stored on encrypted disks, and database rules let each account read only its own notes. We do not read, analyse, sell or share your notes; access by the developer is limited to fixing a problem you report. If you forget your account password, reset it by email and your notes are kept.</p>
     <p><strong style="display:inline">Payment.</strong> Subscriptions are sold by Paddle (paddle.com), which acts as the merchant of record and handles payment and taxes. Paddle sends us your subscription status, plan, renewal date and a customer ID, linked to your account. We never see your card details.</p>
     <p><strong style="display:inline">Where it is stored.</strong> Our server runs on Supabase (EU, Frankfurt). Sign-in, payment and storage providers process data only to provide this service.</p>
@@ -133,11 +142,11 @@
   <!-- ===================== РУССКИЙ ===================== -->
   <section id="ru" lang="ru">
     <h1>Политика конфиденциальности</h1>
-    <p class="meta">Действует с 4 декабря 2026 года · относится к расширению для браузера «На полях» (международное название — Stickwell) и к синхронизации</p>
+    <p class="meta">Действует с 10 декабря 2026 года · относится к расширению для браузера «На полях» (международное название — Stickwell) и к синхронизации</p>
 
     <div class="tldr">
       <strong>Коротко</strong>
-      Ваши заметки хранятся в вашем браузере. У «На полях» нет аналитики и рекламы. Ничего из того, что вы пишете, и ни одна страница, которую вы открываете, не передаются ни нам, ни кому-либо ещё, <strong style="display:inline">если вы не включили платную синхронизацию</strong> (по умолчанию она выключена). При включённой синхронизации стикеры хранятся в вашем аккаунте на нашем сервере, чтобы появляться на других ваших устройствах; доступ к ним есть только у вас после входа.
+      Ваши заметки хранятся в вашем браузере. У «На полях» нет аналитики и рекламы. Ничего из того, что вы пишете, и ни одна страница, которую вы открываете, не передаются ни нам, ни кому-либо ещё, <strong style="display:inline">если вы не включили платную синхронизацию</strong> (по умолчанию она выключена). При включённой синхронизации стикеры хранятся в вашем аккаунте на нашем сервере, чтобы появляться на других ваших устройствах; доступ к ним есть только у вас после входа. Вход (по почте или через Google) по желанию; от Google мы получаем только адрес почты, идентификатор аккаунта, имя и фото профиля и используем их только для входа (<a href="#google-ru">подробнее</a>).
     </div>
 
     <h2>Что хранит расширение</h2>
@@ -181,9 +190,18 @@
     <h2>Сообщения об ошибках</h2>
     <p>Ссылка «Сообщить об ошибке» открывает страницу внутри расширения, где вы описываете, что пошло не так. Если открыть её из меню расширения, в форму подставляется адрес текущей вкладки, чтобы его можно было приложить; его можно изменить или снять галочку. В отчёт также попадают версия расширения, браузер и операционная система, а весь текст вы видите до отправки. Само расширение отчёт не отправляет: вы сами открываете его в почтовой программе, копируете или открываете новую задачу на GitHub, и к нам он попадает, только если вы его отправите. Отчёты нужны только для того, чтобы исправлять ошибки и отвечать вам.</p>
 
+    <h2 id="google-ru">Вход через Google (по желанию)</h2>
+    <p>«Войти через Google» — один из способов создать аккаунт «На полях» или войти в него. Это необязательно: можно войти по почте и паролю или пользоваться расширением совсем без аккаунта. Аккаунт нужен только для синхронизации между устройствами, подписки и общих папок.</p>
+    <p><strong style="display:inline">Что мы получаем от Google.</strong> Только основные данные профиля, которые Google передаёт при входе: адрес почты, идентификатор аккаунта Google, а также имя и фото профиля из вашего аккаунта Google. Расширение запрашивает только стандартные разрешения для входа (<code>openid</code>, <code>email</code>, <code>profile</code>). Доступ к Gmail, Google Диску, контактам, календарю и другим данным Google оно не запрашивает, пароль от Google никогда не видит.</p>
+    <p><strong style="display:inline">Как используем.</strong> Адрес почты и идентификатор аккаунта Google нужны только для того, чтобы создать ваш аккаунт «На полях», впускать вас в него, привязать к нему стикеры и подписку, показать в расширении, под каким аккаунтом вы вошли, и чтобы владелец общей папки мог пригласить вас по почте. Имя и фото приходят вместе со входом, но расширение их не использует и не показывает. Мы не используем данные пользователей Google для рекламы, составления профилей, обучения ИИ и моделей машинного обучения и ни для чего, кроме работы и защиты входа.</p>
+    <p><strong style="display:inline">Где хранится.</strong> В записи вашего аккаунта в сервисе входа (Supabase Auth, ЕС, Франкфурт); передача по HTTPS, диски зашифрованы. Расширение хранит токен входа на вашем устройстве, пока вы не выйдете из аккаунта.</p>
+    <p><strong style="display:inline">Передача другим.</strong> Мы не продаём, не сдаём и не передаём данные пользователей Google. Они никому не передаются, кроме Supabase, на котором работает наш сервер и который обрабатывает их только по нашему поручению, или если этого требует закон. Если вы вступили в общую папку, остальные её участники видят ваш адрес почты (подробнее ниже).</p>
+    <p><strong style="display:inline">Хранение и удаление.</strong> Данные хранятся, пока существует ваш аккаунт. Чтобы удалить аккаунт, напишите на <a href="mailto:stickwell.app@gmail.com">stickwell.app@gmail.com</a>: удалим его вместе с данными, полученными от Google, в течение 30 дней. Отозвать доступ расширения можно в любой момент в аккаунте Google: <a href="https://myaccount.google.com/connections">myaccount.google.com/connections</a>.</p>
+    <p><strong style="display:inline">Ограниченное использование (Limited Use).</strong> Использование и передача другим приложениям информации, полученной от API Google, соответствуют <a href="https://developers.google.com/terms/api-services-user-data-policy">Правилам в отношении пользовательских данных в API-сервисах Google</a> (Google API Services User Data Policy), включая требования об ограниченном использовании (Limited Use).</p>
+
     <h2 id="sync-ru">Синхронизация между устройствами (по желанию, платно)</h2>
     <p>Синхронизация выключена по умолчанию. Пока вы не вошли в аккаунт и не включили её, расширение не делает ни одного сетевого запроса.</p>
-    <p><strong style="display:inline">Аккаунт.</strong> Вход по желанию и бесплатный; аккаунт нужен для подписки. Вход — почта и пароль или вход через Google. Мы храним адрес почты и идентификатор аккаунта. Пароль от аккаунта обрабатывает сервис входа (Supabase Auth) и хранит только в виде хеша. При входе через Google он сообщает нам адрес почты и идентификатор аккаунта; доступа к вашим данным в Google мы не получаем.</p>
+    <p><strong style="display:inline">Аккаунт.</strong> Вход по желанию и бесплатный; аккаунт нужен для подписки. Вход — почта и пароль или вход через Google. Мы храним адрес почты и идентификатор аккаунта. Пароль от аккаунта обрабатывает сервис входа (Supabase Auth) и хранит только в виде хеша. Что сообщает Google при входе через Google и как мы это используем, описано выше в разделе «<a href="#google-ru">Вход через Google</a>».</p>
     <p><strong style="display:inline">Стикеры.</strong> При включённой синхронизации стикеры (текст, адрес и заголовок страницы, положение и цвет) отправляются в ваш аккаунт. Передача идёт по HTTPS, диски сервера зашифрованы, правила базы дают каждому аккаунту доступ только к своим стикерам. Мы не читаем, не анализируем, не продаём и не передаём ваши стикеры; доступ разработчика возможен только для исправления проблемы, о которой вы сообщили. Если забудете пароль от аккаунта, восстановите его по почте, стикеры сохранятся.</p>
     <p><strong style="display:inline">Оплата.</strong> Подписку продаёт Paddle (paddle.com): он принимает платёж и платит налоги как продавец. Paddle сообщает нам статус подписки, тариф, дату продления и идентификатор покупателя, привязанные к вашему аккаунту. Данные карты мы не видим.</p>
     <p><strong style="display:inline">Где хранится.</strong> Сервер работает на Supabase (ЕС, Франкфурт). Сервисы входа, оплаты и хранения обрабатывают данные только для работы синхронизации.</p>
